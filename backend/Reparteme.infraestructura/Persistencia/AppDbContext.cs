@@ -15,6 +15,7 @@ public class AppDbContext : DbContext
     
     public DbSet<MovimientoInventario> Movimientos { get; set; }
 
+    public DbSet<Usuario> Usuarios { get; set;}
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {}
         
@@ -24,7 +25,7 @@ public class AppDbContext : DbContext
         
             base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
-
+            modelBuilder.Entity<Usuario>().HasIndex(U => U.NombreUsuario).IsUnique();
         }
 }
     
