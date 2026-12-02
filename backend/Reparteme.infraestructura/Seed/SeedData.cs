@@ -6,7 +6,7 @@ namespace Reparteme.Infraestructura.Seed;
 
 public static class SeedData
 {
-    public static async Task Inicializar(AppDbContext context)
+    public static async Task Inicializar(AppDbContext context, string clavePrueba)
     {
         await context.Database.EnsureCreatedAsync();
 
@@ -26,6 +26,19 @@ public static class SeedData
             new Producto { Nombre = "Jugo", Descripcion = "Jugo de naranja 1lt", CantidadActual = 25, CategoriaId = bebidas.Id, Activo = true },
             new Producto { Nombre = "Cloro", Descripcion = "Cloro desinfectante 1gal", CantidadActual = 15, CategoriaId = limpieza.Id, Activo = true }
         );
+
+
+        if (!await context.Usuarios.AnyAsync())
+        {
+            context.Usuarios.AddRange(
+                new Usuario { NombreUsuario = "admin", NombreCompleto = "Administrador", ContrasenaHash = BCrypt.Net.BCrypt.HashPassword(clavePrueba),
+                Activo = true, FechaCreacion = DateTime.UtcNow},
+                new Usuario {NombreUsuario = "inactivo", NombreCompleto = "Usuario Inactivo", ContrasenaHash = BCrypt.Net.BCrypt.HashPassword(clavePrueba),
+                Activo = false, FechaCreacion = DateTime.UtcNow}
+
+
+            );
+        }
         await context.SaveChangesAsync();
     }
 }
