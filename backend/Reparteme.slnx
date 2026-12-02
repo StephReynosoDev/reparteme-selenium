@@ -4,4 +4,5 @@
   </Folder>
   <Project Path="Reparteme.Api/Reparteme.Api.csproj" />
   <Project Path="Reparteme.Dominio/Reparteme.Dominio.csproj" />
+  <Project Path="Reparteme.Pruebas/Reparteme.Pruebas.csproj" />
 </Solution>
