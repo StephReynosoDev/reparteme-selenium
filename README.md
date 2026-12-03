@@ -193,10 +193,32 @@ y las capturas en `backend/Reparteme.Pruebas/Reporte/capturas/`.
 
 ## Control de versiones
 
+<<<<<<< Updated upstream
 El codigo base se mantiene en la rama `main`. El proyecto de pruebas automatizadas se desarrollo en la rama `feature/pruebas-selenium` y se integro a `main` mediante un Pull Request, usando merge commit para conservar el historial.
+=======
+El repositorio usa tres ramas permanentes que representan los ambientes del proyecto:
+
+| Rama | Proposito |
+|------|-----------|
+| `develop` | Integracion del desarrollo |
+| `qa` | Pruebas y control de calidad |
+| `main` | Version estable y entregable |
+
+El trabajo se desarrolla en ramas `feature/` y se promueve de ambiente en ambiente mediante Pull Requests, en este orden:
+
+1. `feature/*` → `develop`
+2. `develop` → `qa`
+3. `qa` → `main`
+
+Todos los merges se hacen con **merge commit** para conservar el historial completo, y las ramas no se eliminan despues del merge.
+>>>>>>> Stashed changes
 
 
 ## Autor
 
+<<<<<<< Updated upstream
 **Stephen Reynoso** 
+=======
+**Stephen Reynoso**
+>>>>>>> Stashed changes
 - GitHub: [@StephReynosoDev](https://github.com/StephReynosoDev)
