@@ -26,7 +26,7 @@ using (var scope = app.Services.CreateScope())
     await SeedData.Inicializar(context, builder.Configuration["UsuarioPrueba:Clave"]!);
 }
 
-
+app.UseDefaultFiles();
 app.UseStaticFiles();
 app.MapControllers();
 
