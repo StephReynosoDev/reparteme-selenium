@@ -190,6 +190,10 @@ backend/Reparteme.Pruebas/Reporte/reporte.html
 ```
 y las capturas en `backend/Reparteme.Pruebas/Reporte/capturas/`.
 
+Se abre haciendo doble clic sobre el archivo reporte html o arrastrandolo al navegador (es un
+archivo local, no una URL del servidor). Las capturas de cada escenario quedan en
+`backend/Reparteme.Pruebas/Reporte/capturas/`.
+
 
 ## Control de versiones
 
