@@ -23,6 +23,8 @@ public class PruebaBase
     [OneTimeSetUp]
     public void IniciarReporte()
     {
+        if (extent != null) return;
+
         var raiz = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", ".."));
         carpetaReporte = Path.Combine(raiz, "Reporte");
         carpetaCapturas = Path.Combine(carpetaReporte, "capturas");
