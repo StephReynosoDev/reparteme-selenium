@@ -15,7 +15,7 @@ document.getElementById('formLogin').addEventListener('submit', async (e) => {
     if (res.ok) {
         const data = await res.json();
         sessionStorage.setItem('usuario', data.nombreCompleto);
-        window.location.href = 'index.html';
+        window.location.replace('index.html');
     } else {
         mensaje.textContent = await res.text();
     }
