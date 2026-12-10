@@ -33,4 +33,42 @@ public class ReporteController : ControllerBase
 
         return Ok(reporte);
     }
+
+    [HttpGet("estadisticas-mes")]
+    public async Task<ActionResult> ObtenerEstadisticasMes()
+    {
+        var movimientos = await _movimientoRepo.ObtenerTodos();
+
+        var hoy = DateTime.UtcNow;
+        var inicioMes = new DateTime(hoy.Year, hoy.Month, 1, 0, 0, 0, DateTimeKind.Utc);
+        var inicioMesSiguiente = inicioMes.AddMonths(1);
+
+        var delMes = movimientos
+            .Where(m => m.FechaCreacion >= inicioMes && m.FechaCreacion < inicioMesSiguiente)
+            .ToList();
+
+        var entradas = delMes.Where(m => m.Tipo == Dominio.Enums.TipoMovimiento.Entrada).ToList();
+        var salidas = delMes.Where(m => m.Tipo == Dominio.Enums.TipoMovimiento.Salida).ToList();
+
+        var masSolicitados = salidas
+            .GroupBy(m => m.ProductoId)
+            .Select(g => new
+            {
+                Nombre = g.First().Producto.Nombre,
+                Cantidad = g.Sum(m => m.Cantidad)
+            })
+            .OrderByDescending(x => x.Cantidad)
+            .ThenBy(x => x.Nombre)
+            .Take(5)
+            .ToList();
+
+        return Ok(new
+        {
+            Anio = hoy.Year,
+            Mes = hoy.Month,
+            TotalEntradas = entradas.Sum(m => m.Cantidad),
+            TotalSalidas = salidas.Sum(m => m.Cantidad),
+            MasSolicitados = masSolicitados
+        });
+    }
 }
