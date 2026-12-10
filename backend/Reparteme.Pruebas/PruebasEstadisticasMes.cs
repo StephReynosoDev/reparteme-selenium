@@ -5,9 +5,9 @@ namespace Reparteme.Pruebas;
 
 public class PruebasEstadisticasMes : PruebaBase
 {
-    private void IrAReporte()
+    private void IrAEstadisticas()
     {
-        driver.Navigate().GoToUrl($"{UrlBase}/reporte.html");
+        driver.Navigate().GoToUrl($"{UrlBase}/estadisticas.html");
         wait.Until(d => d.FindElements(By.CssSelector("#graficoBarras .barra")).Count > 0);
     }
 
@@ -15,7 +15,7 @@ public class PruebasEstadisticasMes : PruebaBase
     public void EstadisticasMes_ConMovimientos_MuestraTotalesYGraficos()
     {
         IniciarSesion();
-        IrAReporte();
+        IrAEstadisticas();
 
         var entradas = int.Parse(driver.FindElement(By.Id("totalEntradas")).Text);
         var salidas = int.Parse(driver.FindElement(By.Id("totalSalidas")).Text);
@@ -31,7 +31,7 @@ public class PruebasEstadisticasMes : PruebaBase
     [Test]
     public void EstadisticasMes_SinSesion_RedirigeAlLogin()
     {
-        driver.Navigate().GoToUrl($"{UrlBase}/reporte.html");
+        driver.Navigate().GoToUrl($"{UrlBase}/estadisticas.html");
 
         wait.Until(d => d.Url.Contains("login.html"));
         Assert.That(driver.Url, Does.Contain("login.html"));
@@ -41,7 +41,7 @@ public class PruebasEstadisticasMes : PruebaBase
     public void EstadisticasMes_ProductosMasSolicitados_MaximoCincoOrdenados()
     {
         IniciarSesion();
-        IrAReporte();
+        IrAEstadisticas();
 
         var barras = driver.FindElements(By.CssSelector("#graficoBarras .barra")).Count;
         var cantidades = driver.FindElements(By.CssSelector("#graficoBarras .barra-valor"))
@@ -50,5 +50,41 @@ public class PruebasEstadisticasMes : PruebaBase
 
         Assert.That(barras, Is.LessThanOrEqualTo(5));
         Assert.That(cantidades, Is.Ordered.Descending);
+    }
+
+    [Test]
+    public void EstadisticasMes_ClicEnBarra_LlevaAlReporteConProductoResaltado()
+    {
+        IniciarSesion();
+        IrAEstadisticas();
+
+        var barra = driver.FindElement(By.CssSelector("#graficoBarras .barra"));
+        wait.Until(d => barra.Size.Height > 200);
+        var nombre = barra.GetAttribute("data-nombre");
+        barra.Click();
+
+        wait.Until(d => d.Url.Contains("reporte.html"));
+        wait.Until(d => d.FindElements(By.CssSelector("tr.fila-resaltada")).Count > 0);
+
+        var fila = driver.FindElement(By.CssSelector("tr.fila-resaltada"));
+        var detalle = driver.FindElement(By.Id("detalleProducto"));
+
+        Assert.That(fila.Text, Does.Contain(nombre));
+        Assert.That(detalle.Text, Does.Contain(nombre));
+    }
+
+    [Test]
+    public void EstadisticasMes_Pastel_CadaRebanadaApuntaAlReporte()
+    {
+        IniciarSesion();
+        IrAEstadisticas();
+
+        var enlaces = driver.FindElements(By.CssSelector("#graficoPastel a.rebanada"));
+
+        Assert.That(enlaces.Count, Is.GreaterThan(0));
+        foreach (var enlace in enlaces)
+        {
+            Assert.That(enlace.GetDomAttribute("href"), Does.StartWith("reporte.html?producto="));
+        }
     }
 }
