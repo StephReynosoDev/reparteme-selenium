@@ -17,43 +17,24 @@
             <a href="categorias.html">Categorias</a>
             <a href="productos.html">Productos</a>
             <a href="movimientos.html">Movimientos</a>
+            <a href="estadisticas.html">Estadisticas</a>
             <a href="reporte.html" class="activo">Reporte</a>
             <button onclick="cerrarSesion()" class="btn btn-gris">Cerrar sesion</button>
         </div>
     </nav>
 
-    <main class="max-w-4xl mx-auto px-4 py-6">
-        <h2 class="seccion-titulo" id="tituloMes">Estadisticas del mes</h2>
-
-        <div class="graficos-grid">
-            <div class="card">
-                <h3 class="card-titulo">Productos mas solicitados</h3>
-                <div id="graficoBarras"></div>
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        <div class="encabezado-pagina animar">
+            <div>
+                <h2 class="seccion-titulo">Reporte de Consumo</h2>
+                <p class="subtitulo">Entradas, salidas y stock actual de cada producto.</p>
             </div>
-
-            <div class="card">
-                <h3 class="card-titulo">Distribucion de salidas</h3>
-                <div id="graficoPastel" class="pastel-contenedor"></div>
-                <ul id="leyendaPastel" class="leyenda"></ul>
-
-                <div class="estadistica">
-                    <span class="estadistica-etiqueta">Entradas del mes</span>
-                    <span class="estadistica-valor valor-entrada" id="totalEntradas">-</span>
-                </div>
-                <div class="estadistica">
-                    <span class="estadistica-etiqueta">Salidas del mes</span>
-                    <span class="estadistica-valor valor-salida" id="totalSalidas">-</span>
-                </div>
-                <div class="estadistica">
-                    <span class="estadistica-etiqueta">Mas solicitado</span>
-                    <span class="estadistica-valor estadistica-texto" id="productoTop">-</span>
-                </div>
-            </div>
+            <a href="estadisticas.html" class="btn btn-primario enlace-boton">Ver estadisticas</a>
         </div>
 
-        <h2 class="seccion-titulo">Reporte de Consumo</h2>
+        <div id="detalleProducto" class="detalle-producto hidden"></div>
 
-        <div class="card">
+        <div class="card animar retraso-1">
             <div class="tabla-container">
                 <table class="tabla">
                     <thead>
