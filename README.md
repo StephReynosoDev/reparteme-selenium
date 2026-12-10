@@ -28,6 +28,7 @@ backend/
       categorias.html        → CRUD de categorias
       productos.html         → CRUD de productos
       movimientos.html       → Registro de entradas y salidas
+      estadisticas.html      → Estadisticas del mes (graficas)
       reporte.html           → Reporte de consumo
       css/styles.css         → Estilos personalizados
       js/                    → Logica del frontend separada por modulo
@@ -150,13 +151,16 @@ Las contrasenas se guardan **hasheadas con BCrypt**, nunca en texto plano. La cl
 | GET | `/api/movimientos` | Listar todos los movimientos |
 | POST | `/api/movimientos` | Registrar movimiento |
 | GET | `/api/reporte/consumo` | Obtener reporte de consumo |
+| GET | `/api/reporte/estadisticas-mes` | Totales de entradas y salidas del mes y los 5 productos mas solicitados |
 
 
 ## Pruebas automatizadas (Selenium)
 
-El proyecto `Reparteme.Pruebas` contiene **15 pruebas automatizadas de interfaz** con Selenium WebDriver y NUnit. Cubren el login y el CRUD de productos, con los tres tipos de prueba en cada flujo: **camino feliz, prueba negativa y prueba de limites**.
+El proyecto `Reparteme.Pruebas` contiene **20 pruebas automatizadas de interfaz** con Selenium WebDriver y NUnit. Cubren el login, el CRUD de productos y las estadisticas del mes, con los tres tipos de prueba en cada flujo: **camino feliz, prueba negativa y prueba de limites**.
 
 Al ejecutarlas se genera automaticamente un **reporte HTML** (ExtentReports) y una **captura de pantalla por cada prueba**.
+
+Cada prueba guarda el estado de los productos antes de empezar y lo restaura al terminar: borra los productos que creo y devuelve a su valor original los que edito. Asi la base de datos queda igual despues de correr las pruebas y se pueden ejecutar tantas veces como se quiera.
 
 ### Historias cubiertas
 
@@ -167,6 +171,8 @@ Al ejecutarlas se genera automaticamente un **reporte HTML** (ExtentReports) y u
 | Buscar producto | Nombre existente | Nombre inexistente | Busqueda vacia (muestra todos) |
 | Editar producto | Cambiar cantidad | Nombre vacio (no guarda) | Cantidad minima (0) |
 | Eliminar producto | Confirmar elimina | Cancelar no elimina | El conteo disminuye en uno |
+| Estadisticas del mes | Muestra totales y productos | Sin sesion redirige al login | Maximo 5 productos, ordenados de mayor a menor |
+| Detalle desde la grafica | Clic en una barra abre el reporte con el producto resaltado | - | Cada porcion del pastel apunta al reporte |
 
 ### Como ejecutar las pruebas
 
@@ -197,9 +203,6 @@ archivo local, no una URL del servidor). Las capturas de cada escenario quedan e
 
 ## Control de versiones
 
-<<<<<<< Updated upstream
-El codigo base se mantiene en la rama `main`. El proyecto de pruebas automatizadas se desarrollo en la rama `feature/pruebas-selenium` y se integro a `main` mediante un Pull Request, usando merge commit para conservar el historial.
-=======
 El repositorio usa tres ramas permanentes que representan los ambientes del proyecto:
 
 | Rama | Proposito |
@@ -215,14 +218,10 @@ El trabajo se desarrolla en ramas `feature/` y se promueve de ambiente en ambien
 3. `qa` → `main`
 
 Todos los merges se hacen con **merge commit** para conservar el historial completo, y las ramas no se eliminan despues del merge.
->>>>>>> Stashed changes
 
 
 ## Autor
 
-<<<<<<< Updated upstream
-**Stephen Reynoso** 
-=======
-**Stephen Reynoso**
->>>>>>> Stashed changes
-- GitHub: [@StephReynosoDev](https://github.com/StephReynosoDev)
+**Stephen Reynoso Sanchez**
+- Matricula: 20252009
+- Repositorio: [reparteme-selenium](https://github.com/StephReynosoDev/reparteme-selenium)

@@ -17,15 +17,24 @@
             <a href="categorias.html">Categorias</a>
             <a href="productos.html">Productos</a>
             <a href="movimientos.html">Movimientos</a>
+            <a href="estadisticas.html">Estadisticas</a>
             <a href="reporte.html" class="activo">Reporte</a>
             <button onclick="cerrarSesion()" class="btn btn-gris">Cerrar sesion</button>
         </div>
     </nav>
 
-    <main class="max-w-4xl mx-auto px-4 py-6">
-        <h2 class="seccion-titulo">Reporte de Consumo</h2>
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        <div class="encabezado-pagina animar">
+            <div>
+                <h2 class="seccion-titulo">Reporte de Consumo</h2>
+                <p class="subtitulo">Entradas, salidas y stock actual de cada producto.</p>
+            </div>
+            <a href="estadisticas.html" class="btn btn-primario enlace-boton">Ver estadisticas</a>
+        </div>
 
-        <div class="card">
+        <div id="detalleProducto" class="detalle-producto hidden"></div>
+
+        <div class="card animar retraso-1">
             <div class="tabla-container">
                 <table class="tabla">
                     <thead>

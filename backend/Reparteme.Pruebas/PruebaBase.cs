@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Text;
+using System.Text.Json;
 using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
@@ -19,6 +21,8 @@ public class PruebaBase
     private static string carpetaReporte;
     private static string carpetaCapturas;
     protected ExtentTest test;
+
+    private List<JsonElement>? productosAntes;
 
     [OneTimeSetUp]
     public void IniciarReporte()
@@ -43,6 +47,15 @@ public class PruebaBase
         driver = new ChromeDriver(opciones);
         wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
         test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
+
+        try
+        {
+            productosAntes = ObtenerProductos();
+        }
+        catch
+        {
+            productosAntes = null;
+        }
     }
 
     [TearDown]
@@ -66,6 +79,15 @@ public class PruebaBase
 
         driver.Quit();
         driver.Dispose();
+
+        try
+        {
+            RestaurarProductos();
+        }
+        catch (Exception ex)
+        {
+            test.Warning("No se pudieron restaurar los productos: " + ex.Message);
+        }
     }
 
     [OneTimeTearDown]
@@ -97,6 +119,35 @@ public class PruebaBase
         select.SelectByIndex(0);
         driver.FindElement(By.CssSelector("#formProducto button[type='submit']")).Click();
         wait.Until(d => d.FindElements(By.ClassName("notificacion")).Count > 0);
+    }
+
+    private List<JsonElement> ObtenerProductos()
+    {
+        using var clienteApi = new HttpClient { BaseAddress = new Uri(UrlBase) };
+        var texto = clienteApi.GetStringAsync("/api/productos").Result;
+        return JsonDocument.Parse(texto).RootElement.EnumerateArray().Select(p => p.Clone()).ToList();
+    }
+
+    private void RestaurarProductos()
+    {
+        if (productosAntes == null) return;
+
+        using var clienteApi = new HttpClient { BaseAddress = new Uri(UrlBase) };
+        foreach (var producto in ObtenerProductos())
+        {
+            var id = producto.GetProperty("id").GetString();
+            var original = productosAntes.FirstOrDefault(p => p.GetProperty("id").GetString() == id);
+
+            if (original.ValueKind == JsonValueKind.Undefined)
+            {
+                clienteApi.DeleteAsync($"/api/productos/{id}").Result.EnsureSuccessStatusCode();
+            }
+            else if (original.GetRawText() != producto.GetRawText())
+            {
+                var contenido = new StringContent(original.GetRawText(), Encoding.UTF8, "application/json");
+                clienteApi.PutAsync($"/api/productos/{id}", contenido).Result.EnsureSuccessStatusCode();
+            }
+        }
     }
 
     protected string NombreUnico(string prefijo)

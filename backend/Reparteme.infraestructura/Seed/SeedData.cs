@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Reparteme.Dominio.Entidades;
+using Reparteme.Dominio.Enums;
 using Reparteme.Infraestructura.Persistencia;
 
 namespace Reparteme.Infraestructura.Seed;
@@ -10,7 +11,11 @@ public static class SeedData
     {
         await context.Database.EnsureCreatedAsync();
 
-        if (await context.Categorias.AnyAsync()) return;
+        if (await context.Categorias.AnyAsync())
+        {
+            await SembrarMovimientos(context);
+            return;
+        }
 
         var alimentos = new Categoria { Nombre = "Alimentos", Descripcion = "Productos alimenticios", Activa = true };
         var bebidas = new Categoria { Nombre = "Bebidas", Descripcion = "Bebidas y liquidos", Activa = true };
@@ -39,6 +44,42 @@ public static class SeedData
 
             );
         }
+        await context.SaveChangesAsync();
+
+        await SembrarMovimientos(context);
+    }
+
+    private static async Task SembrarMovimientos(AppDbContext context)
+    {
+        if (await context.Movimientos.AnyAsync()) return;
+
+        var productos = await context.Productos.OrderBy(p => p.Nombre).Take(5).ToListAsync();
+        var hoy = DateTime.UtcNow;
+
+        for (var i = 0; i < productos.Count; i++)
+        {
+            var dia = Math.Min(i + 1, hoy.Day);
+            var fecha = new DateTime(hoy.Year, hoy.Month, dia, 9, 0, 0, DateTimeKind.Utc);
+
+            context.Movimientos.Add(new MovimientoInventario
+            {
+                ProductoId = productos[i].Id,
+                Cantidad = 20 + i * 5,
+                Tipo = TipoMovimiento.Entrada,
+                Motivo = "Compra al suplidor",
+                FechaCreacion = fecha
+            });
+
+            context.Movimientos.Add(new MovimientoInventario
+            {
+                ProductoId = productos[i].Id,
+                Cantidad = 12 - i * 2,
+                Tipo = TipoMovimiento.Salida,
+                Motivo = "Consumo del dia",
+                FechaCreacion = fecha.AddHours(3)
+            });
+        }
+
         await context.SaveChangesAsync();
     }
 }
