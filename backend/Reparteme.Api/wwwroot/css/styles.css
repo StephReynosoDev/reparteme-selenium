@@ -300,6 +300,84 @@ body {
     justify-content: flex-end;
 }
 
+.estadisticas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.estadistica {
+    background: white;
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.estadistica-etiqueta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.estadistica-valor {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.valor-entrada {
+    color: #16a34a;
+}
+
+.valor-salida {
+    color: #dc2626;
+}
+
+.barra-fila {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.barra-nombre {
+    width: 9rem;
+    font-size: 0.93rem;
+    color: #334155;
+}
+
+.barra-fondo {
+    flex: 1;
+    background: #f1f5f9;
+    border-radius: 6px;
+    height: 1.1rem;
+    overflow: hidden;
+}
+
+.barra-relleno {
+    background: #1e40af;
+    height: 100%;
+    border-radius: 6px;
+}
+
+.barra-valor {
+    width: 3rem;
+    text-align: right;
+    font-weight: 700;
+    color: #334155;
+}
+
+.sin-datos {
+    color: #64748b;
+    font-size: 0.93rem;
+}
+
 .hidden {
     display: none !important;
 }
