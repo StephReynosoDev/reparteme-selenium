@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadisticas - Reparteme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/guardia.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen fondo-estadisticas">
+    <nav class="navbar">
+        <a href="index.html" class="navbar-logo">
+            <img src="img/logo.png" alt="Reparteme">
+        </a>
+        <div class="navbar-links">
+            <a href="categorias.html">Categorias</a>
+            <a href="productos.html">Productos</a>
+            <a href="movimientos.html">Movimientos</a>
+            <a href="estadisticas.html" class="activo">Estadisticas</a>
+            <a href="reporte.html">Reporte</a>
+            <button onclick="cerrarSesion()" class="btn btn-gris">Cerrar sesion</button>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div class="encabezado-pagina animar">
+            <div>
+                <h2 class="seccion-titulo" id="tituloMes">Estadisticas del mes</h2>
+                <p class="subtitulo">Entradas, salidas y productos mas solicitados. Haz clic en una barra o en una porcion para ver su detalle en el reporte.</p>
+            </div>
+            <a href="reporte.html" class="btn btn-primario enlace-boton">Ver reporte completo</a>
+        </div>
+
+        <div class="graficos-grid">
+            <div class="card animar retraso-1">
+                <h3 class="card-titulo">Productos mas solicitados</h3>
+                <div id="graficoBarras"></div>
+            </div>
+
+            <div class="card animar retraso-2">
+                <h3 class="card-titulo">Distribucion de salidas</h3>
+                <div id="graficoPastel" class="pastel-contenedor"></div>
+                <ul id="leyendaPastel" class="leyenda"></ul>
+
+                <div class="estadistica estadistica-entrada animar retraso-3">
+                    <span class="estadistica-icono">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+                    </span>
+                    <span class="estadistica-etiqueta">Entradas del mes</span>
+                    <span class="estadistica-valor valor-entrada" id="totalEntradas">-</span>
+                </div>
+                <div class="estadistica estadistica-salida animar retraso-4">
+                    <span class="estadistica-icono">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V8"/><path d="m7 13 5-5 5 5"/><path d="M5 4h14"/></svg>
+                    </span>
+                    <span class="estadistica-etiqueta">Salidas del mes</span>
+                    <span class="estadistica-valor valor-salida" id="totalSalidas">-</span>
+                </div>
+                <div class="estadistica estadistica-top animar retraso-5">
+                    <span class="estadistica-icono">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+                    </span>
+                    <span class="estadistica-etiqueta">Mas solicitado</span>
+                    <span class="estadistica-valor estadistica-texto" id="productoTop">-</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="tooltipGrafica" class="tooltip-grafica" role="status"></div>
+
+    <script src="js/estadisticas.js"></script>
+</body>
+</html>

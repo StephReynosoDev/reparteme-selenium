@@ -41,8 +41,11 @@ public class MovimientosController : ControllerBase
         var producto = await _productoRepo.ObtenerPorId(request.ProductoId);
         if (producto == null) return NotFound("Producto no encontrado");
 
-        if (request.Cantidad < 1)
-            return BadRequest("La cantidad debe ser mayor a 0.");
+        if (request.Cantidad < 1 || request.Cantidad > 999999)
+            return BadRequest("La cantidad debe ser entre 1 y 999,999.");
+
+        if (!Enum.IsDefined(request.Tipo))
+            return BadRequest("Tipo de movimiento invalido.");
 
         var movimiento = new MovimientoInventario
         {
@@ -56,6 +59,8 @@ public class MovimientosController : ControllerBase
         switch (request.Tipo)
         {
             case Dominio.Enums.TipoMovimiento.Entrada:
+                if (producto.CantidadActual + request.Cantidad > 999999)
+                    return BadRequest("El stock no puede superar 999,999 unidades.");
                 producto.CantidadActual += request.Cantidad;
                 break;
             case Dominio.Enums.TipoMovimiento.Salida:
