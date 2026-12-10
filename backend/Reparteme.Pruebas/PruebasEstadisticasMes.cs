@@ -9,6 +9,8 @@ public class PruebasEstadisticasMes : PruebaBase
     {
         driver.Navigate().GoToUrl($"{UrlBase}/estadisticas.html");
         wait.Until(d => d.FindElements(By.CssSelector("#graficoBarras .barra")).Count > 0);
+        wait.Until(d => int.TryParse(d.FindElement(By.Id("totalEntradas")).Text, out _));
+        wait.Until(d => d.FindElements(By.CssSelector("#graficoBarras .barra-valor")).All(e => e.Text != ""));
     }
 
     [Test]
@@ -65,12 +67,11 @@ public class PruebasEstadisticasMes : PruebaBase
 
         wait.Until(d => d.Url.Contains("reporte.html"));
         wait.Until(d => d.FindElements(By.CssSelector("tr.fila-resaltada")).Count > 0);
+        wait.Until(d => d.FindElement(By.CssSelector("tr.fila-resaltada")).Text.Contains(nombre));
+        wait.Until(d => d.FindElement(By.Id("detalleProducto")).Text.Contains(nombre));
 
-        var fila = driver.FindElement(By.CssSelector("tr.fila-resaltada"));
-        var detalle = driver.FindElement(By.Id("detalleProducto"));
-
-        Assert.That(fila.Text, Does.Contain(nombre));
-        Assert.That(detalle.Text, Does.Contain(nombre));
+        Assert.That(driver.FindElement(By.CssSelector("tr.fila-resaltada")).Text, Does.Contain(nombre));
+        Assert.That(driver.FindElement(By.Id("detalleProducto")).Text, Does.Contain(nombre));
     }
 
     [Test]
