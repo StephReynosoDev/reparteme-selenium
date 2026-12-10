@@ -160,6 +160,8 @@ El proyecto `Reparteme.Pruebas` contiene **20 pruebas automatizadas de interfaz*
 
 Al ejecutarlas se genera automaticamente un **reporte HTML** (ExtentReports) y una **captura de pantalla por cada prueba**.
 
+Cada prueba guarda el estado de los productos antes de empezar y lo restaura al terminar: borra los productos que creo y devuelve a su valor original los que edito. Asi la base de datos queda igual despues de correr las pruebas y se pueden ejecutar tantas veces como se quiera.
+
 ### Historias cubiertas
 
 | Historia | Camino feliz | Prueba negativa | Prueba de limites |
@@ -220,5 +222,6 @@ Todos los merges se hacen con **merge commit** para conservar el historial compl
 
 ## Autor
 
-**Stephen Reynoso**
-- GitHub: [@StephReynosoDev](https://github.com/StephReynosoDev)
+**Stephen Reynoso Sanchez**
+- Matricula: 20252009
+- Repositorio: [reparteme-selenium](https://github.com/StephReynosoDev/reparteme-selenium)
