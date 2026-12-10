@@ -44,7 +44,7 @@ public class ReporteController : ControllerBase
         var inicioMesSiguiente = inicioMes.AddMonths(1);
 
         var delMes = movimientos
-            .Where(m => m.FechaCreacion >= inicioMes && m.FechaCreacion < inicioMesSiguiente)
+            .Where(m => m.Cantidad > 0 && m.FechaCreacion >= inicioMes && m.FechaCreacion < inicioMesSiguiente)
             .ToList();
 
         var entradas = delMes.Where(m => m.Tipo == Dominio.Enums.TipoMovimiento.Entrada).ToList();
@@ -55,7 +55,7 @@ public class ReporteController : ControllerBase
             .Select(g => new
             {
                 Nombre = g.First().Producto.Nombre,
-                Cantidad = g.Sum(m => m.Cantidad)
+                Cantidad = g.Sum(m => (long)m.Cantidad)
             })
             .OrderByDescending(x => x.Cantidad)
             .ThenBy(x => x.Nombre)
@@ -66,8 +66,8 @@ public class ReporteController : ControllerBase
         {
             Anio = hoy.Year,
             Mes = hoy.Month,
-            TotalEntradas = entradas.Sum(m => m.Cantidad),
-            TotalSalidas = salidas.Sum(m => m.Cantidad),
+            TotalEntradas = entradas.Sum(m => (long)m.Cantidad),
+            TotalSalidas = salidas.Sum(m => (long)m.Cantidad),
             MasSolicitados = masSolicitados
         });
     }
