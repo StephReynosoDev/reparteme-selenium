@@ -150,11 +150,12 @@ Las contrasenas se guardan **hasheadas con BCrypt**, nunca en texto plano. La cl
 | GET | `/api/movimientos` | Listar todos los movimientos |
 | POST | `/api/movimientos` | Registrar movimiento |
 | GET | `/api/reporte/consumo` | Obtener reporte de consumo |
+| GET | `/api/reporte/estadisticas-mes` | Totales de entradas y salidas del mes y los 5 productos mas solicitados |
 
 
 ## Pruebas automatizadas (Selenium)
 
-El proyecto `Reparteme.Pruebas` contiene **15 pruebas automatizadas de interfaz** con Selenium WebDriver y NUnit. Cubren el login y el CRUD de productos, con los tres tipos de prueba en cada flujo: **camino feliz, prueba negativa y prueba de limites**.
+El proyecto `Reparteme.Pruebas` contiene **18 pruebas automatizadas de interfaz** con Selenium WebDriver y NUnit. Cubren el login, el CRUD de productos y las estadisticas del mes, con los tres tipos de prueba en cada flujo: **camino feliz, prueba negativa y prueba de limites**.
 
 Al ejecutarlas se genera automaticamente un **reporte HTML** (ExtentReports) y una **captura de pantalla por cada prueba**.
 
@@ -167,6 +168,7 @@ Al ejecutarlas se genera automaticamente un **reporte HTML** (ExtentReports) y u
 | Buscar producto | Nombre existente | Nombre inexistente | Busqueda vacia (muestra todos) |
 | Editar producto | Cambiar cantidad | Nombre vacio (no guarda) | Cantidad minima (0) |
 | Eliminar producto | Confirmar elimina | Cancelar no elimina | El conteo disminuye en uno |
+| Estadisticas del mes | Muestra totales y productos | Sin sesion redirige al login | Maximo 5 productos, ordenados de mayor a menor |
 
 ### Como ejecutar las pruebas
 
