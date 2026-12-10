@@ -22,7 +22,6 @@ public class PruebaBase
     private static string carpetaCapturas;
     protected ExtentTest test;
 
-    private static readonly HttpClient clienteApi = new HttpClient { BaseAddress = new Uri(UrlBase) };
     private List<JsonElement>? productosAntes;
 
     [OneTimeSetUp]
@@ -124,6 +123,7 @@ public class PruebaBase
 
     private List<JsonElement> ObtenerProductos()
     {
+        using var clienteApi = new HttpClient { BaseAddress = new Uri(UrlBase) };
         var texto = clienteApi.GetStringAsync("/api/productos").Result;
         return JsonDocument.Parse(texto).RootElement.EnumerateArray().Select(p => p.Clone()).ToList();
     }
@@ -132,6 +132,7 @@ public class PruebaBase
     {
         if (productosAntes == null) return;
 
+        using var clienteApi = new HttpClient { BaseAddress = new Uri(UrlBase) };
         foreach (var producto in ObtenerProductos())
         {
             var id = producto.GetProperty("id").GetString();
