@@ -8,22 +8,24 @@ public class PruebasEstadisticasMes : PruebaBase
     private void IrAReporte()
     {
         driver.Navigate().GoToUrl($"{UrlBase}/reporte.html");
-        wait.Until(d => d.FindElements(By.CssSelector("#listaSolicitados .barra-fila")).Count > 0);
+        wait.Until(d => d.FindElements(By.CssSelector("#graficoBarras .barra")).Count > 0);
     }
 
     [Test]
-    public void EstadisticasMes_ConMovimientos_MuestraTotalesYProductos()
+    public void EstadisticasMes_ConMovimientos_MuestraTotalesYGraficos()
     {
         IniciarSesion();
         IrAReporte();
 
         var entradas = int.Parse(driver.FindElement(By.Id("totalEntradas")).Text);
         var salidas = int.Parse(driver.FindElement(By.Id("totalSalidas")).Text);
-        var filas = driver.FindElements(By.CssSelector("#listaSolicitados .barra-fila")).Count;
+        var barras = driver.FindElements(By.CssSelector("#graficoBarras .barra")).Count;
+        var rebanadas = driver.FindElements(By.CssSelector("#graficoPastel path, #graficoPastel circle")).Count;
 
         Assert.That(entradas, Is.GreaterThan(0));
         Assert.That(salidas, Is.GreaterThan(0));
-        Assert.That(filas, Is.GreaterThan(0));
+        Assert.That(barras, Is.GreaterThan(0));
+        Assert.That(rebanadas, Is.GreaterThan(0));
     }
 
     [Test]
@@ -41,12 +43,12 @@ public class PruebasEstadisticasMes : PruebaBase
         IniciarSesion();
         IrAReporte();
 
-        var filas = driver.FindElements(By.CssSelector("#listaSolicitados .barra-fila")).Count;
-        var cantidades = driver.FindElements(By.CssSelector("#listaSolicitados .barra-valor"))
+        var barras = driver.FindElements(By.CssSelector("#graficoBarras .barra")).Count;
+        var cantidades = driver.FindElements(By.CssSelector("#graficoBarras .barra-valor"))
             .Select(e => int.Parse(e.Text))
             .ToList();
 
-        Assert.That(filas, Is.LessThanOrEqualTo(5));
+        Assert.That(barras, Is.LessThanOrEqualTo(5));
         Assert.That(cantidades, Is.Ordered.Descending);
     }
 }
