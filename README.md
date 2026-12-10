@@ -28,6 +28,7 @@ backend/
       categorias.html        → CRUD de categorias
       productos.html         → CRUD de productos
       movimientos.html       → Registro de entradas y salidas
+      estadisticas.html      → Estadisticas del mes (graficas)
       reporte.html           → Reporte de consumo
       css/styles.css         → Estilos personalizados
       js/                    → Logica del frontend separada por modulo
@@ -155,7 +156,7 @@ Las contrasenas se guardan **hasheadas con BCrypt**, nunca en texto plano. La cl
 
 ## Pruebas automatizadas (Selenium)
 
-El proyecto `Reparteme.Pruebas` contiene **18 pruebas automatizadas de interfaz** con Selenium WebDriver y NUnit. Cubren el login, el CRUD de productos y las estadisticas del mes, con los tres tipos de prueba en cada flujo: **camino feliz, prueba negativa y prueba de limites**.
+El proyecto `Reparteme.Pruebas` contiene **20 pruebas automatizadas de interfaz** con Selenium WebDriver y NUnit. Cubren el login, el CRUD de productos y las estadisticas del mes, con los tres tipos de prueba en cada flujo: **camino feliz, prueba negativa y prueba de limites**.
 
 Al ejecutarlas se genera automaticamente un **reporte HTML** (ExtentReports) y una **captura de pantalla por cada prueba**.
 
@@ -169,6 +170,7 @@ Al ejecutarlas se genera automaticamente un **reporte HTML** (ExtentReports) y u
 | Editar producto | Cambiar cantidad | Nombre vacio (no guarda) | Cantidad minima (0) |
 | Eliminar producto | Confirmar elimina | Cancelar no elimina | El conteo disminuye en uno |
 | Estadisticas del mes | Muestra totales y productos | Sin sesion redirige al login | Maximo 5 productos, ordenados de mayor a menor |
+| Detalle desde la grafica | Clic en una barra abre el reporte con el producto resaltado | - | Cada porcion del pastel apunta al reporte |
 
 ### Como ejecutar las pruebas
 
