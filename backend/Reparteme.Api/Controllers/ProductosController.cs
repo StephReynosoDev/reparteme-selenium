@@ -57,6 +57,9 @@ public class ProductosController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<ProductoResponse>> Crear(CrearProductoRequest request)
     {
+        if (request.CantidadActual < 0 || request.CantidadActual > 999999)
+            return BadRequest("La cantidad debe ser entre 0 y 999,999.");
+
         var existente = await _repositorio.ObtenerPorNombre(request.Nombre);
         if (existente != null)
             return BadRequest($"Ya existe un producto con el nombre '{request.Nombre}'.");
@@ -86,6 +89,9 @@ public class ProductosController : ControllerBase
     [HttpPut("{id}")]
     public async Task<ActionResult> Actualizar(Guid id, ActualizarProductoRequest request)
     {
+        if (request.CantidadActual < 0 || request.CantidadActual > 999999)
+            return BadRequest("La cantidad debe ser entre 0 y 999,999.");
+
         var producto = await _repositorio.ObtenerPorId(id);
         if (producto == null) return NotFound();
         producto.Nombre = request.Nombre;
