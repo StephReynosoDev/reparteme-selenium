@@ -25,20 +25,30 @@
     <main class="max-w-4xl mx-auto px-4 py-6">
         <h2 class="seccion-titulo" id="tituloMes">Estadisticas del mes</h2>
 
-        <div class="estadisticas-grid">
-            <div class="estadistica">
-                <span class="estadistica-etiqueta">Entradas del mes</span>
-                <span class="estadistica-valor valor-entrada" id="totalEntradas">-</span>
+        <div class="graficos-grid">
+            <div class="card">
+                <h3 class="card-titulo">Productos mas solicitados</h3>
+                <div id="graficoBarras"></div>
             </div>
-            <div class="estadistica">
-                <span class="estadistica-etiqueta">Salidas del mes</span>
-                <span class="estadistica-valor valor-salida" id="totalSalidas">-</span>
-            </div>
-        </div>
 
-        <div class="card">
-            <h3 class="card-titulo">Productos mas solicitados</h3>
-            <div id="listaSolicitados"></div>
+            <div class="card">
+                <h3 class="card-titulo">Distribucion de salidas</h3>
+                <div id="graficoPastel" class="pastel-contenedor"></div>
+                <ul id="leyendaPastel" class="leyenda"></ul>
+
+                <div class="estadistica">
+                    <span class="estadistica-etiqueta">Entradas del mes</span>
+                    <span class="estadistica-valor valor-entrada" id="totalEntradas">-</span>
+                </div>
+                <div class="estadistica">
+                    <span class="estadistica-etiqueta">Salidas del mes</span>
+                    <span class="estadistica-valor valor-salida" id="totalSalidas">-</span>
+                </div>
+                <div class="estadistica">
+                    <span class="estadistica-etiqueta">Mas solicitado</span>
+                    <span class="estadistica-valor estadistica-texto" id="productoTop">-</span>
+                </div>
+            </div>
         </div>
 
         <h2 class="seccion-titulo">Reporte de Consumo</h2>
